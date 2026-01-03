@@ -1,0 +1,19 @@
+[package]
+name = "yam"
+version = "0.1.0"
+edition = "2021"
+authors = ["myyc"]
+description = "A Telegram client for GNOME"
+
+[dependencies]
+gtk = { version = "0.9", package = "gtk4", features = ["v4_12"] }
+adw = { version = "0.7", package = "libadwaita", features = ["v1_5"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+flate2 = "1.0"  # For TGS (gzipped Lottie) decompression
+open = "5"  # For opening URLs in browser
+ashpd = { version = "0.9", features = ["gtk4"] }  # XDG portals
+chrono = "0.4"  # For reliable timezone handling
+
+[build-dependencies]
+pkg-config = "0.3"

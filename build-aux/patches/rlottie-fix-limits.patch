@@ -1,0 +1,10 @@
+--- a/src/vector/vrle.cpp
++++ b/src/vector/vrle.cpp
+@@ -22,6 +22,7 @@
+
+ #include "vrle.h"
+ #include <vrect.h>
++#include <limits>
+ #include <algorithm>
+ #include <array>
+ #include <cstdlib>

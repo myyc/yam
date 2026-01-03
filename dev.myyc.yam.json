@@ -1,0 +1,112 @@
+{
+    "app-id": "dev.myyc.yam",
+    "runtime": "org.gnome.Platform",
+    "runtime-version": "49",
+    "sdk": "org.gnome.Sdk",
+    "sdk-extensions": [
+        "org.freedesktop.Sdk.Extension.rust-stable",
+        "org.freedesktop.Sdk.Extension.llvm21"
+    ],
+    "command": "yam",
+    "finish-args": [
+        "--share=ipc",
+        "--share=network",
+        "--socket=fallback-x11",
+        "--socket=wayland",
+        "--socket=pulseaudio",
+        "--device=dri",
+        "--talk-name=org.freedesktop.secrets",
+        "--talk-name=org.freedesktop.Notifications",
+        "--talk-name=org.kde.StatusNotifierWatcher",
+        "--filesystem=xdg-download"
+    ],
+    "build-options": {
+        "append-path": "/usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/llvm21/bin:/usr/bin",
+        "env": {
+            "CARGO_HOME": "/run/build/yam/cargo"
+        }
+    },
+    "cleanup": [
+        "/include",
+        "/lib/pkgconfig",
+        "/lib/cmake",
+        "/share/man",
+        "*.a",
+        "*.la"
+    ],
+    "modules": [
+        {
+            "name": "rlottie",
+            "buildsystem": "simple",
+            "build-commands": [
+                "meson setup build --prefix=/app --libdir=lib -Dexample=false -Dtest=false",
+                "ninja -C build",
+                "ninja -C build install"
+            ],
+            "sources": [
+                {
+                    "type": "archive",
+                    "url": "https://github.com/Samsung/rlottie/archive/refs/tags/v0.2.tar.gz",
+                    "sha256": "030ccbc270f144b4f3519fb3b86e20dd79fb48d5d55e57f950f12bab9b65216a"
+                },
+                {
+                    "type": "patch",
+                    "path": "build-aux/patches/rlottie-fix-limits.patch"
+                }
+            ]
+        },
+        {
+            "name": "tdlib",
+            "buildsystem": "simple",
+            "build-commands": [
+                "mkdir build && cd build && cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/app -DCMAKE_INSTALL_LIBDIR=lib",
+                "make -C build -j4",
+                "make -C build install"
+            ],
+            "sources": [
+                {
+                    "type": "archive",
+                    "url": "https://github.com/tdlib/td/archive/89e7366783e13d63085878ba407da83107ccd401.tar.gz",
+                    "sha256": "607fb8a3ed46670a95c5588a67c27edaa17e649eb369b61d0bc3831689c59dba"
+                }
+            ]
+        },
+        {
+            "name": "yam",
+            "buildsystem": "simple",
+            "build-options": {
+                "build-args": ["--share=network"],
+                "env": {
+                    "PKG_CONFIG_PATH": "/app/lib/pkgconfig",
+                    "LIBRARY_PATH": "/app/lib",
+                    "LD_LIBRARY_PATH": "/app/lib"
+                }
+            },
+            "build-commands": [
+                "cargo fetch",
+                "cargo build --release",
+                "install -Dm755 target/release/yam /app/bin/yam-bin",
+                "install -Dm644 .env /app/share/yam/.env",
+                "echo '#!/bin/sh' > /app/bin/yam && echo 'set -a; . /app/share/yam/.env; set +a; exec /app/bin/yam-bin \"$@\"' >> /app/bin/yam && chmod +x /app/bin/yam",
+                "install -Dm644 data/dev.myyc.yam.desktop /app/share/applications/dev.myyc.yam.desktop",
+                "install -Dm644 data/dev.myyc.yam.metainfo.xml /app/share/metainfo/dev.myyc.yam.metainfo.xml",
+                "install -Dm644 data/icons/hicolor/16x16/apps/yam.png /app/share/icons/hicolor/16x16/apps/dev.myyc.yam.png",
+                "install -Dm644 data/icons/hicolor/24x24/apps/yam.png /app/share/icons/hicolor/24x24/apps/dev.myyc.yam.png",
+                "install -Dm644 data/icons/hicolor/32x32/apps/yam.png /app/share/icons/hicolor/32x32/apps/dev.myyc.yam.png",
+                "install -Dm644 data/icons/hicolor/48x48/apps/yam.png /app/share/icons/hicolor/48x48/apps/dev.myyc.yam.png",
+                "install -Dm644 data/icons/hicolor/64x64/apps/yam.png /app/share/icons/hicolor/64x64/apps/dev.myyc.yam.png",
+                "install -Dm644 data/icons/hicolor/128x128/apps/yam.png /app/share/icons/hicolor/128x128/apps/dev.myyc.yam.png",
+                "install -Dm644 data/icons/hicolor/256x256/apps/yam.png /app/share/icons/hicolor/256x256/apps/dev.myyc.yam.png",
+                "install -Dm644 data/icons/hicolor/512x512/apps/yam.png /app/share/icons/hicolor/512x512/apps/dev.myyc.yam.png",
+                "install -Dm644 data/icons/hicolor/scalable/apps/yam.svg /app/share/icons/hicolor/scalable/apps/dev.myyc.yam.svg"
+            ],
+            "sources": [
+                {
+                    "type": "dir",
+                    "path": ".",
+                    "skip": [".git", "target", "build-dir", ".flatpak-builder", "tdlib", "vendor"]
+                }
+            ]
+        }
+    ]
+}

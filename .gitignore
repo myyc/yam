@@ -1,0 +1,27 @@
+# Build artifacts
+/target/
+/build-dir/
+/repo/
+
+# Flatpak
+/.flatpak-builder/
+*.flatpak
+
+# Cargo vendor (generated during CI)
+/vendor/
+
+# Environment/secrets
+.env
+
+# Local dependency builds
+/tdlib/
+/rlottie/
+
+# Editor
+*.swp
+*~
+.idea/
+.vscode/
+
+# Internal notes
+PLAN.md

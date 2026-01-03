@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dev.myyc.yam</id>
+  <name>Yam</name>
+  <summary>Telegram client for GNOME</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="dev.myyc">
+    <name>myyc</name>
+  </developer>
+
+  <description>
+    <p>
+      Yam is a native Telegram client built for the GNOME desktop environment.
+      It features a clean, modern interface that follows GNOME design principles.
+    </p>
+    <p>Features include:</p>
+    <ul>
+      <li>Native GTK4 and libadwaita interface</li>
+      <li>Support for photos, videos, stickers, and animated stickers</li>
+      <li>Message replies, forwards, and editing</li>
+      <li>Group and channel support</li>
+      <li>Media viewer with navigation</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">dev.myyc.yam.desktop</launchable>
+
+  <url type="homepage">https://github.com/myyc/yam</url>
+  <url type="bugtracker">https://github.com/myyc/yam/issues</url>
+
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">intense</content_attribute>
+    <content_attribute id="social-contacts">intense</content_attribute>
+  </content_rating>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#62a0ea</color>
+    <color type="primary" scheme_preference="dark">#1a5fb4</color>
+  </branding>
+
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+
+  <releases>
+    <release version="0.1.0" date="2025-01-01">
+      <description>
+        <p>Initial release</p>
+      </description>
+    </release>
+  </releases>
+</component>

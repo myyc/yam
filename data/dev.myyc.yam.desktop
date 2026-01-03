@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Yam
+Comment=Telegram client for GNOME
+Exec=yam
+Icon=dev.myyc.yam
+Terminal=false
+Type=Application
+Categories=Network;Chat;InstantMessaging;GTK;
+Keywords=telegram;chat;messaging;
+StartupNotify=true
+StartupWMClass=yam

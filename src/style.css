@@ -1,0 +1,447 @@
+/* Unread badge */
+.unread-badge {
+    background-color: @accent_bg_color;
+    color: @accent_fg_color;
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: bold;
+    min-width: 18px;
+}
+
+.unread-badge.muted {
+    background-color: @view_fg_color;
+    opacity: 0.5;
+}
+
+/* Message status indicators */
+.message-status {
+    font-size: 12px;
+}
+
+/* Time container - fixed width, timestamp right-aligned inside */
+.time-container {
+    min-width: 36px;
+}
+
+/* Status container - fixed width, checkmark left-aligned inside */
+.status-container {
+    min-width: 16px;
+}
+
+/* Telegram-style overlapping double checkmarks */
+.double-check {
+    font-size: 12px;
+}
+
+.check-back {
+    margin-right: -6px;
+}
+
+.check-back.read,
+.check-front.read {
+    color: @success_color;
+}
+
+/* Online status indicator (green dot) */
+.online-indicator {
+    background-color: #4CAF50;
+    border-radius: 50%;
+    border: 2px solid @window_bg_color;
+}
+
+/* Message bubbles */
+.message-bubble {
+    padding: 6px 10px 6px 10px;
+    border-radius: 18px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.message-bubble.outgoing {
+    background: linear-gradient(135deg, @accent_bg_color 0%, shade(@accent_bg_color, 0.65) 100%);
+    color: @accent_fg_color;
+    border-bottom-right-radius: 4px;
+}
+
+.message-bubble.incoming {
+    background-color: @card_bg_color;
+    border-bottom-left-radius: 4px;
+}
+
+.message-bubble .sender-name {
+    font-weight: bold;
+    font-size: 0.9em;
+    color: @accent_color;
+    margin-bottom: 2px;
+}
+
+.message-bubble .message-text {
+    font-size: 1.0em;
+}
+
+.message-bubble .message-time {
+    font-size: 0.75em;
+    margin-left: 8px;
+    opacity: 0.7;
+}
+
+.message-bubble.outgoing .message-time {
+    opacity: 0.8;
+}
+
+/* Grouped message border radii - outgoing (right side) */
+.message-bubble.outgoing.group-first {
+    border-bottom-right-radius: 4px;
+}
+.message-bubble.outgoing.group-middle {
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+.message-bubble.outgoing.group-last {
+    border-top-right-radius: 4px;
+}
+
+/* Grouped message border radii - incoming (left side) */
+.message-bubble.incoming.group-first {
+    border-bottom-left-radius: 4px;
+}
+.message-bubble.incoming.group-middle {
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+.message-bubble.incoming.group-last {
+    border-top-left-radius: 4px;
+}
+
+/* Avatar styling */
+.avatar-frame {
+    border: none;
+    background: none;
+}
+
+/* Message entry */
+.message-entry-frame {
+    border-radius: 18px;
+    border: 1px solid alpha(@view_fg_color, 0.15);
+    background-color: @view_bg_color;
+}
+
+.message-entry-frame:focus-within {
+    border-color: @accent_bg_color;
+}
+
+.message-entry {
+    background: transparent;
+    border: none;
+}
+
+/* Chat list improvements */
+.navigation-sidebar row {
+    border-radius: 8px;
+    margin: 2px 6px;
+}
+
+/* Message text styling */
+.message-bubble .message-text {
+    line-height: 1.3;
+}
+
+/* Photo viewer overlay */
+.photo-viewer-overlay {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+/* Photo frame - rounded all corners */
+.photo-frame {
+    border-radius: 16px;
+    border: none;
+    background: none;
+}
+
+/* Photo frame with only top corners rounded (for captioned photos) */
+.photo-frame-top {
+    border-radius: 16px 16px 0 0;
+    border: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+}
+
+.photo-frame-top > picture {
+    margin: 0;
+    padding: 0;
+}
+
+/* Photo with caption - caption bubble at bottom */
+.photo-caption-bubble {
+    padding: 8px 12px;
+    border-radius: 0 0 16px 16px;
+}
+
+.photo-caption-bubble.outgoing {
+    background-color: @accent_bg_color;
+    color: @accent_fg_color;
+}
+
+.photo-caption-bubble.incoming {
+    background-color: @card_bg_color;
+}
+
+/* Time overlay on photos without caption */
+.photo-time-overlay {
+    background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.6) 100%);
+    border-radius: 0 0 16px 16px;
+    padding: 20px 8px 6px 8px;
+    margin: 0;
+}
+
+.photo-time-overlay label {
+    color: white;
+    font-size: 11px;
+}
+
+/* Forward header */
+.forward-header {
+    margin-bottom: 4px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid alpha(@view_fg_color, 0.1);
+}
+
+/* Reply preview */
+.reply-preview {
+    margin-bottom: 6px;
+    padding: 6px 8px;
+    padding-left: 8px;
+    border-left: 2px solid @accent_color;
+    background-color: alpha(@view_fg_color, 0.05);
+    border-radius: 0 6px 6px 0;
+}
+
+/* Web page preview */
+.web-preview {
+    padding: 8px;
+    border-left: 2px solid @accent_color;
+    background-color: alpha(@view_fg_color, 0.05);
+    border-radius: 0 8px 8px 0;
+}
+
+.web-preview.outgoing {
+    background-color: alpha(white, 0.1);
+}
+
+.web-preview-image {
+    border-radius: 6px;
+    margin-bottom: 4px;
+}
+
+.web-preview .heading {
+    font-weight: bold;
+    font-size: 0.95em;
+}
+
+/* Clickable elements */
+.clickable:hover {
+    opacity: 0.8;
+}
+
+/* Highlighted message (when scrolling to a reply) */
+.highlighted {
+    background-color: alpha(@accent_bg_color, 0.3);
+    border-radius: 8px;
+    transition: background-color 0.3s ease-out;
+}
+
+/* Date separator */
+.date-separator {
+    font-size: 0.85em;
+    font-weight: 500;
+    color: @view_fg_color;
+    opacity: 0.7;
+    background-color: alpha(@view_fg_color, 0.08);
+    padding: 4px 12px;
+    border-radius: 12px;
+}
+
+/* External meta (timestamp + checks outside bubble) */
+.external-meta {
+    opacity: 0;
+    transition: opacity 150ms ease-in-out;
+}
+
+.chat-messages:hover .external-meta {
+    opacity: 1;
+}
+
+/* Photo send dialog */
+.photo-preview-frame {
+    border-radius: 12px;
+    border: none;
+    background: @card_bg_color;
+    overflow: hidden;
+}
+
+.photo-preview-frame > overlay,
+.photo-preview-frame > overlay > picture {
+    border-radius: 12px;
+}
+
+.photo-thumbnail-frame {
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background: transparent;
+    padding: 2px;
+}
+
+.photo-thumbnail-frame.selected {
+    border-color: @accent_bg_color;
+}
+
+.photo-thumbnail-rounded {
+    border-radius: 6px;
+}
+
+/* Message selection mode */
+.message-row .selection-check {
+    /* Hidden by default - completely collapse */
+    opacity: 0;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    -gtk-icon-size: 0;
+}
+
+/* Show checkboxes when selection mode is active on message list */
+.selection-mode .message-row .selection-check {
+    opacity: 1;
+    min-width: 24px;
+    min-height: 24px;
+    margin-start: 16px;
+    -gtk-icon-size: 16px;
+}
+
+.message-row.selected {
+    background-color: alpha(@accent_bg_color, 0.12);
+    border-radius: 12px;
+}
+
+/* Selection toolbar */
+.selection-toolbar {
+    background-color: @headerbar_bg_color;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+/* Reply bar */
+.reply-bar {
+    background-color: alpha(@view_fg_color, 0.05);
+    border-radius: 8px;
+    padding: 8px;
+}
+
+/* Media viewer overlay */
+.media-viewer-overlay {
+    background-color: rgba(0, 0, 0, 0.95);
+}
+
+.media-viewer-overlay .osd {
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+}
+
+/* Media viewer navigation buttons */
+.media-viewer-nav {
+    background-color: rgba(0, 0, 0, 0.4);
+    color: white;
+    border-radius: 24px;
+    min-width: 48px;
+    min-height: 48px;
+}
+
+.media-viewer-nav:hover {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* Media viewer close button */
+.media-viewer-close {
+    background-color: rgba(0, 0, 0, 0.4);
+    color: white;
+    border-radius: 20px;
+    min-width: 40px;
+    min-height: 40px;
+}
+
+.media-viewer-close:hover {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* Media viewer position indicator */
+.media-viewer-position {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+/* Media viewer caption */
+.media-viewer-caption {
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* Video controls bar */
+.video-controls-bar {
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 8px 16px;
+    border-radius: 8px;
+}
+
+.video-controls-bar label {
+    color: white;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.video-controls-bar scale {
+    margin: 0 8px;
+}
+
+.video-controls-bar scale trough {
+    background-color: rgba(255, 255, 255, 0.3);
+    min-height: 4px;
+    border-radius: 2px;
+}
+
+.video-controls-bar scale highlight {
+    background-color: white;
+    min-height: 4px;
+    border-radius: 2px;
+}
+
+.video-controls-bar scale slider {
+    background-color: white;
+    min-width: 12px;
+    min-height: 12px;
+    border-radius: 6px;
+}
+
+/* Video play overlay icon (on thumbnails in chat/albums) */
+.video-play-overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border-radius: 50%;
+    padding: 12px;
+}
+
+/* Inline video mute button */
+.inline-video-mute {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+}
+
