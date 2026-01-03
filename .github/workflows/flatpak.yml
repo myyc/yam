@@ -38,6 +38,14 @@ jobs:
           flatpak install --user -y flathub org.freedesktop.Sdk.Extension.rust-stable//25.08
           flatpak install --user -y flathub org.freedesktop.Sdk.Extension.llvm21//25.08
 
+      - name: Cache flatpak-builder
+        uses: actions/cache@v4
+        with:
+          path: .flatpak-builder
+          key: flatpak-builder-${{ hashFiles('dev.myyc.yam.json') }}
+          restore-keys: |
+            flatpak-builder-
+
       - name: Build Flatpak
         run: |
           flatpak-builder --user --force-clean --repo=repo build-dir dev.myyc.yam.json
